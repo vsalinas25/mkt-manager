@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lau — Guía de Rol Ejecutivo | AMG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #faf7f2;
+    --bg-warm:   #f5f0e8;
+    --bg-deeper: #eee8dc;
+    --ink:       #1a1410;
+    --ink-mid:   #4a3f32;
+    --ink-light: #8a7a68;
+    --gold:      #b8781e;
+    --gold-pale: #f0d9a8;
+    --gold-bg:   #fdf4e3;
+    --ember:     #c44118;
+    --ember-pale:#fde8e0;
+    --teal:      #1a6b72;
+    --teal-pale: #ddf0f2;
+    --sage:      #3a6b3a;
+    --sage-pale: #e0f0dd;
+    --border:    rgba(90,70,40,0.12);
+    --shadow-sm: 0 2px 12px rgba(90,60,20,0.08);
+    --shadow-md: 0 8px 32px rgba(90,60,20,0.12);
+    --shadow-lg: 0 20px 60px rgba(90,60,20,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--ember));
+    z-index: 300;
+    transition: width 0.1s linear;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ── SIDENAV ── */
+  .sidenav {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sidenav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    opacity: 0.3;
+    transition: all 0.3s;
+  }
+
+  .sidenav a:hover, .sidenav a.active { opacity: 1; }
+
+  .nav-pill {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .sidenav a.active .nav-pill {
+    width: 8px; height: 24px;
+    border-radius: 4px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════════════
+     HERO
+  ══════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    background: var(--bg);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* big decorative circle */
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -180px; right: -180px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #f5e0b0 0%, #faf7f2 65%);
+    pointer-events: none;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,65,24,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 60px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1.5px;
+    background: var(--gold);
+  }
+
+  .hero-year {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 60px 0 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(90px, 14vw, 180px);
+    line-height: 0.85;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .hero-name-accent {
+    color: var(--gold);
+    display: block;
+  }
+
+  /* decorative underline */
+  .hero-name::after {
+    content: '';
+    display: block;
+    width: 120px; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--ember));
+    margin-top: 24px;
+    border-radius: 3px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--ink-mid);
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .hero-brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    max-width: 700px;
+  }
+
+  .brand-chip {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    color: var(--ink-mid);
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s;
+  }
+
+  .brand-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-footer {
+    padding: 40px 60px 40px 120px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .scroll-hint {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: bob 2.5s ease-in-out infinite;
+  }
+
+  .scroll-arrow {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  @keyframes bob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ══════════════════════════════
+     SECTION BASE
+  ══════════════════════════════ */
+  section {
+    min-height: 100vh;
+    padding: 100px 60px 100px 120px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  section + section {
+    border-top: 1.5px solid var(--border);
+  }
+
+  .s-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 40px;
+    color: rgba(90,65,30,0.04);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .s-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .s-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--ember);
+    border-radius: 1px;
+    display: block;
+  }
+
+  .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 52px;
+    max-width: 760px;
+  }
+
+  .s-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* ── FADE ANIMATION ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════
+     S1 — ROL EN UNA FRASE
+  ══════════════════════════════ */
+  #rol { background: var(--bg); }
+
+  .frase-wrap {
+    max-width: 860px;
+    position: relative;
+  }
+
+  .frase-deco {
+    font-family: 'Playfair Display', serif;
+    font-size: 260px;
+    line-height: 0.7;
+    color: var(--gold-pale);
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .frase-card {
+    background: white;
+    border-radius: 16px;
+    padding: 52px 56px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+    border-top: 5px solid var(--gold);
+  }
+
+  .frase-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .frase-main strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .frase-rule {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--ember));
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .frase-sub {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+
+  .frase-sub strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ══════════════════════════════
+     S2 — MENTALIDAD
+  ══════════════════════════════ */
+  #mentalidad { background: var(--bg-warm); }
+
+  .shift-container {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    gap: 0;
+    align-items: start;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .shift-col {
+    padding: 36px 32px;
+  }
+
+  .shift-col.before {
+    background: var(--bg-deeper);
+  }
+
+  .shift-col.after {
+    background: var(--gold-bg);
+  }
+
+  .shift-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .shift-emoji {
+    font-size: 20px;
+  }
+
+  .shift-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .shift-col.before .shift-label { color: var(--ink-light); }
+  .shift-col.after .shift-label { color: var(--gold); }
+
+  .shift-middle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    position: relative;
+  }
+
+  .shift-arrow-icon {
+    font-size: 22px;
+    color: var(--ember);
+    font-weight: 700;
+  }
+
+  .shift-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .shift-item:last-child { border-bottom: none; }
+
+  .shift-col.before .shift-item {
+    color: var(--ink-light);
+    text-decoration: line-through;
+    text-decoration-color: rgba(0,0,0,0.2);
+  }
+
+  .shift-col.after .shift-item {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .shift-dot-old { color: var(--ink-light); font-size: 10px; margin-top: 3px; }
+  .shift-dot-new { color: var(--gold); font-size: 12px; margin-top: 2px; }
+
+  .mindset-nota {
+    margin-top: 32px;
+    max-width: 860px;
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    border-left: 4px solid var(--ember);
+    box-shadow: var(--shadow-sm);
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+
+  .mindset-nota strong { color: var(--ink); font-weight: 600; }
+
+  /* ══════════════════════════════
+     S3 — PILARES
+  ══════════════════════════════ */
+  #pilares { background: var(--bg); }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+  }
+
+  .pilar-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pilar-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pilar-top {
+    padding: 32px 28px 24px;
+    position: relative;
+  }
+
+  .pilar-card:nth-child(1) .pilar-top { background: var(--gold-bg); }
+  .pilar-card:nth-child(2) .pilar-top { background: var(--ember-pale); }
+  .pilar-card:nth-child(3) .pilar-top { background: var(--teal-pale); }
+
+  .pilar-num-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 0.85;
+    position: absolute;
+    top: 16px; right: 20px;
+    opacity: 0.12;
+    color: var(--ink);
+  }
+
+  .pilar-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .pilar-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .pilar-card:nth-child(1) .pilar-name { color: #7a5010; }
+  .pilar-card:nth-child(2) .pilar-name { color: var(--ember); }
+  .pilar-card:nth-child(3) .pilar-name { color: var(--teal); }
+
+  .pilar-desc {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  .pilar-body {
+    padding: 24px 28px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pilar-block-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pilar-block-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .pilar-card:nth-child(1) .pilar-block-label { color: var(--gold); }
+  .pilar-card:nth-child(2) .pilar-block-label { color: var(--ember); }
+  .pilar-card:nth-child(3) .pilar-block-label { color: var(--teal); }
+
+  .pilar-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pilar-list li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-mid);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .pilar-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .pilar-card:nth-child(1) .pilar-list li::before { color: var(--gold); }
+  .pilar-card:nth-child(2) .pilar-list li::before { color: var(--ember); }
+  .pilar-card:nth-child(3) .pilar-list li::before { color: var(--teal); }
+
+  /* ══════════════════════════════
+     S4 — PREGUNTAS SEMANALES
+  ══════════════════════════════ */
+  #semana { background: var(--bg-warm); }
+
+  .preguntas-wrap {
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pregunta-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1.5px solid var(--border);
+    cursor: default;
+    transition: padding-left 0.3s;
+  }
+
+  .pregunta-item:first-child { border-top: 1.5px solid var(--border); }
+  .pregunta-item:hover { padding-left: 6px; }
+
+  .pregunta-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 0.85;
+    color: var(--gold-pale);
+    text-align: right;
+    transition: color 0.3s;
+  }
+
+  .pregunta-item:hover .pregunta-num { color: var(--gold); }
+
+  .pregunta-q {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(17px, 2.2vw, 22px);
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .pregunta-why {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-mid);
+  }
+
+  /* ══════════════════════════════
+     S5 — LO QUE NO ES TU TRABAJO
+  ══════════════════════════════ */
+  #no-es { background: var(--bg); }
+
+  .errores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1100px;
+  }
+
+  .error-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s, transform 0.3s;
+    border-top: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .error-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ember), var(--gold));
+  }
+
+  .error-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .error-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--ember);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .error-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ember-pale);
+  }
+
+  .error-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .error-body {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-mid);
+  }
+
+  .error-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ══════════════════════════════
+     S6 — MÉTRICA NORTE
+  ══════════════════════════════ */
+  #metrica {
+    background: var(--bg-warm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #metrica::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-pale) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .metrica-statement {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 42px);
+    line-height: 1.25;
+    color: var(--ink);
+    max-width: 740px;
+    margin-bottom: 28px;
+  }
+
+  .metrica-statement em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .metrica-sub {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    max-width: 660px;
+    margin-bottom: 48px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+  }
+
+  .kpi-box {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .kpi-box:hover { transform: translateY(-4px); }
+
+  .kpi-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .kpi-box:nth-child(1)::after { background: var(--gold); }
+  .kpi-box:nth-child(2)::after { background: var(--ember); }
+  .kpi-box:nth-child(3)::after { background: var(--teal); }
+  .kpi-box:nth-child(4)::after { background: var(--sage); }
+
+  .kpi-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .kpi-box:nth-child(1) .kpi-label { color: var(--gold); }
+  .kpi-box:nth-child(2) .kpi-label { color: var(--ember); }
+  .kpi-box:nth-child(3) .kpi-label { color: var(--teal); }
+  .kpi-box:nth-child(4) .kpi-label { color: var(--sage); }
+
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .kpi-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-light);
+  }
+
+  /* ══════════════════════════════
+     CLOSING
+  ══════════════════════════════ */
+  .closing {
+    background: var(--ink);
+    padding: 80px 60px 80px 120px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .closing-deco {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 0.85;
+    color: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+
+  .closing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    color: white;
+    line-height: 1.35;
+    max-width: 600px;
+  }
+
+  .closing-text strong {
+    color: var(--gold-pale);
+    font-weight: 700;
+  }
+
+  .closing-sig {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ══════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════ */
+  @media (max-width: 900px) {
+    .sidenav { display: none; }
+
+    #hero, section { padding: 80px 24px; }
+    .hero-topbar, .hero-body, .hero-footer { padding-left: 24px; padding-right: 24px; }
+
+    .pilares-grid { grid-template-columns: 1fr; }
+    .errores-grid { grid-template-columns: 1fr 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+
+    .shift-container {
+      grid-template-columns: 1fr;
+    }
+    .shift-middle {
+      padding: 12px;
+      font-size: 28px;
+      transform: rotate(90deg);
+    }
+
+    .closing { padding: 60px 24px; }
+    .closing-deco { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .errores-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .pregunta-item { grid-template-columns: 48px 1fr; gap: 14px; }
+    .pregunta-num { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ── SIDENAV ── -->
+<nav class="sidenav" id="sidenav">
+  <a href="#hero" class="active">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Inicio</span>
+  </a>
+  <a href="#rol">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Tu rol</span>
+  </a>
+  <a href="#mentalidad">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Cambio</span>
+  </a>
+  <a href="#pilares">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Pilares</span>
+  </a>
+  <a href="#semana">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Semana</span>
+  </a>
+  <a href="#no-es">
+    <span class="nav-pill"></span>
+    <span class="nav-label">No es</span>
+  </a>
+  <a href="#metrica">
+    <span class="nav-pill"></span>
+    <span class="nav-label">Métrica</span>
+  </a>
+</nav>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero">
+  <div class="hero-topbar">
+    <div class="hero-badge">AMG · Dirección de Marketing · 2026</div>
+    <div class="hero-year">Guía de Rol Ejecutivo</div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">Para Lau — una nueva era de la Gerente de Marketing</div>
+
+    <h1 class="hero-name">
+      Laura<br>
+      <span class="hero-name-accent">Aviña.</span>
+    </h1>
+
+    <p class="hero-subtitle">Gerente de Marketing, AMG — New Era</p>
+
+    <div class="hero-brands">
+      <span class="brand-chip">🍔 Chubbies Burger</span>
+      <span class="brand-chip">🐓 Muy Gallito</span>
+      <span class="brand-chip">💀 Fat Bastard Burger</span>
+      <span class="brand-chip">🍕 Brass Monkey Pizza</span>
+      <span class="brand-chip">🍜 Tiin Thai</span>
+      <span class="brand-chip">🥟 Palermo Empanadas</span>
+      <span class="brand-chip">🌿 Kab Khao</span>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="scroll-hint">
+      <div class="scroll-arrow">↓</div>
+      Empieza aquí
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S1 — ROL EN UNA FRASE
+════════════════════════════ -->
+<section id="rol">
+  <div class="s-num">01</div>
+  <div class="s-tag">Definición</div>
+  <h2 class="s-title">Tu rol en <em>una frase</em></h2>
+
+  <div class="frase-wrap fade-up">
+    <div class="frase-deco">"</div>
+    <div class="frase-card">
+      <p class="frase-main">
+        Eres la persona que convierte <strong>la energía de ocho marcas</strong> en crecimiento medible — y que hace que el equipo detrás de eso funcione sin depender de ti.
+      </p>
+      <div class="frase-rule"></div>
+      <p class="frase-sub">
+        No eres la mejor creadora de contenido del equipo. No eres la que más sabe de ads. No eres la que cierra eventos.<br><br>
+        Eres la que asegura que todo eso ocurra con consistencia, estándar y dirección — mientras tú ves el tablero completo.<br><br>
+        Tu trabajo no es hacer. Tu trabajo es <strong>que pase</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S2 — MENTALIDAD
+════════════════════════════ -->
+<section id="mentalidad">
+  <div class="s-num">02</div>
+  <div class="s-tag">El cambio más importante</div>
+  <h2 class="s-title">De <em>creadora</em><br>a gerente que dirige</h2>
+
+  <div class="shift-container fade-up">
+    <div class="shift-col before">
+      <div class="shift-header">
+        <span class="shift-emoji">⏪</span>
+        <span class="shift-label">Antes pensabas así</span>
+      </div>
+      <div class="shift-item"><span class="shift-dot-old">✗</span> ¿Cómo queda mejor este post?</div>
+      <div class="shift-item"><span class="shift-dot-old">✗</span> Déjame yo lo hago rápido</div>
+      <div class="shift-item"><span class="shift-dot-old">✗</span> El contenido es el marketing</div>
+      <div class="shift-item"><span class="shift-dot-old">✗</span> Necesito más tiempo para crear</div>
+      <div class="shift-item"><span class="shift-dot-old">✗</span> Veo lo que publiqué esta semana</div>
+    </div>
+
+    <div class="shift-middle">
+      <span class="shift-arrow-icon">→</span>
+    </div>
+
+    <div class="shift-col after">
+      <div class="shift-header">
+        <span class="shift-emoji">⏩</span>
+        <span class="shift-label">Ahora piensas así</span>
+      </div>
+      <div class="shift-item"><span class="shift-dot-new">✓</span> ¿Qué sistema produce contenido sin mí?</div>
+      <div class="shift-item"><span class="shift-dot-new">✓</span> ¿Quién en el equipo tiene que resolverlo?</div>
+      <div class="shift-item"><span class="shift-dot-new">✓</span> El marketing mueve caja</div>
+      <div class="shift-item"><span class="shift-dot-new">✓</span> Necesito más tiempo para pensar</div>
+      <div class="shift-item"><span class="shift-dot-new">✓</span> Veo lo que produjo el equipo este mes</div>
+    </div>
+  </div>
+
+  <div class="mindset-nota fade-up">
+    <strong>Esto no es una traición a lo que eres.</strong> Es lo siguiente. Tu instinto creativo sigue siendo un activo brutal — pero ahora lo usas para estándares, criterios y decisiones, no para ejecutar.
+    La diferencia entre la gerente que ejecuta y la gerente que dirige es que esta última <strong>diseña el juego</strong>, no juega todos los turnos.
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S3 — PILARES
+════════════════════════════ -->
+<section id="pilares">
+  <div class="s-num">03</div>
+  <div class="s-tag">Estructura</div>
+  <h2 class="s-title">Tus <em>3 pilares</em></h2>
+
+  <div class="pilares-grid">
+
+    <div class="pilar-card fade-up">
+      <div class="pilar-top">
+        <div class="pilar-num-label">01</div>
+        <span class="pilar-icon">◈</span>
+        <div class="pilar-name">Marketing</div>
+        <p class="pilar-desc">Branding, contenido, redes, identidad y campañas. El alma visible de las 8 marcas.</p>
+      </div>
+      <div class="pilar-body">
+        <div>
+          <div class="pilar-block-label">Lo que les das</div>
+          <ul class="pilar-list">
+            <li>Dirección creativa clara por marca</li>
+            <li>Prioridades del mes, no tareas del día</li>
+            <li>Retroalimentación de criterio, no de gusto</li>
+            <li>Decisiones cuando hay bloqueo</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pilar-block-label">Lo que les exiges</div>
+          <ul class="pilar-list">
+            <li>Calendario editorial cumplido al 90%+</li>
+            <li>Consistencia de voz por marca</li>
+            <li>Reporte quincenal de desempeño</li>
+            <li>Cero sorpresas — escalan antes de improvisar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pilar-card fade-up">
+      <div class="pilar-top">
+        <div class="pilar-num-label">02</div>
+        <span class="pilar-icon">◎</span>
+        <div class="pilar-name">App & Performance</div>
+        <p class="pilar-desc">Adquisición digital, paid media, métricas y CRM. El motor que convierte atención en clientes.</p>
+      </div>
+      <div class="pilar-body">
+        <div>
+          <div class="pilar-block-label">Lo que les das</div>
+          <ul class="pilar-list">
+            <li>Objetivos de negocio en lenguaje de métricas</li>
+            <li>Presupuesto autorizado y criterios de ROI</li>
+            <li>Decisión rápida sobre experimentos</li>
+            <li>Acceso a activos de marca para creativos</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pilar-block-label">Lo que les exiges</div>
+          <ul class="pilar-list">
+            <li>Dashboard semanal sin que tú lo pidas</li>
+            <li>CPA y ROAS por campaña, no solo alcance</li>
+            <li>Propuesta de mejora mensual basada en datos</li>
+            <li>Claridad total sobre en qué se gasta cada peso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pilar-card fade-up">
+      <div class="pilar-top">
+        <div class="pilar-num-label">03</div>
+        <span class="pilar-icon">◇</span>
+        <div class="pilar-name">Comercial</div>
+        <p class="pilar-desc">Eventos, alianzas B2B y desarrollo de negocio. El dinero que no viene de la operación diaria.</p>
+      </div>
+      <div class="pilar-body">
+        <div>
+          <div class="pilar-block-label">Lo que les das</div>
+          <ul class="pilar-list">
+            <li>Lineamientos de marca para propuestas</li>
+            <li>Posicionamiento claro de cada marca</li>
+            <li>Autorización de alianzas con sentido</li>
+            <li>Respaldo para cerrar desde arriba</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pilar-block-label">Lo que les exiges</div>
+          <ul class="pilar-list">
+            <li>Pipeline activo con fechas y probabilidades</li>
+            <li>Propuestas que cuiden la imagen de las marcas</li>
+            <li>Meta mensual de ingresos por eventos/B2B</li>
+            <li>Reporte de qué se cerró y por qué se perdió</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S4 — PREGUNTAS SEMANALES
+════════════════════════════ -->
+<section id="semana">
+  <div class="s-num">04</div>
+  <div class="s-tag">Cadencia estratégica</div>
+  <h2 class="s-title">Lo que piensas<br><em>cada semana</em></h2>
+
+  <div class="preguntas-wrap">
+
+    <div class="pregunta-item fade-up">
+      <div class="pregunta-num">1</div>
+      <div>
+        <p class="pregunta-q">¿Qué marca necesita más atención esta semana y por qué?</p>
+        <p class="pregunta-why">No todas las marcas pesan igual en todos los momentos. Kab Khao está en apertura, Chubbies puede estar en temporada baja. Tu trabajo es priorizar recursos y atención, no distribuirlos por igual.</p>
+      </div>
+    </div>
+
+    <div class="pregunta-item fade-up">
+      <div class="pregunta-num">2</div>
+      <div>
+        <p class="pregunta-q">¿Dónde está creciendo el negocio y qué tiene que ver el marketing con eso?</p>
+        <p class="pregunta-why">Si las ventas suben en una ubicación, ¿fue por una campaña? ¿Por el clima? ¿Por una colonia que creció? Eres el puente entre las marcas y los números reales.</p>
+      </div>
+    </div>
+
+    <div class="pregunta-item fade-up">
+      <div class="pregunta-num">3</div>
+      <div>
+        <p class="pregunta-q">¿Hay algo en el equipo que me llega tarde, incompleto, o que yo estoy resolviendo y no debería?</p>
+        <p class="pregunta-why">Esta pregunta te protege del micromanagement disfrazado de apoyo. Si algo te llega roto y tú lo arreglas, estás tapando un problema de delegación que va a crecer.</p>
+      </div>
+    </div>
+
+    <div class="pregunta-item fade-up">
+      <div class="pregunta-num">4</div>
+      <div>
+        <p class="pregunta-q">¿Qué competidor o tendencia acaba de aparecer en mi radar que debería atender?</p>
+        <p class="pregunta-why">El mercado no espera. Tu equipo ejecuta, pero tú lees el contexto externo. Nadie más tiene ese tiempo si no lo proteges tú.</p>
+      </div>
+    </div>
+
+    <div class="pregunta-item fade-up">
+      <div class="pregunta-num">5</div>
+      <div>
+        <p class="pregunta-q">¿Hay algo que el equipo necesita de mí que no he dado esta semana?</p>
+        <p class="pregunta-why">Una decisión pendiente, un criterio no comunicado, un "sí" que están esperando para arrancar. El cuello de botella más común en una dirección de marketing eres tú misma. Esta pregunta lo previene.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S5 — LO QUE NO ES TU TRABAJO
+════════════════════════════ -->
+<section id="no-es">
+  <div class="s-num">05</div>
+  <div class="s-tag">Límites del rol</div>
+  <h2 class="s-title">Lo que <em>no</em><br>es tu trabajo</h2>
+
+  <div class="errores-grid">
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 01</div>
+      <h3 class="error-title">Corregir el copy antes de publicar</h3>
+      <p class="error-body">Si tú revisas cada caption antes de que salga, tu equipo nunca aprende a sostener el estándar solo. <strong>Tu trabajo es construir el criterio, no aplicarlo pieza por pieza.</strong> ¿Hay errores? Retroalimenta el proceso, no el post.</p>
+    </div>
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 02</div>
+      <h3 class="error-title">Armar tú la presentación de resultados</h3>
+      <p class="error-body">Si te pasan datos y tú los organizas para presentar a dirección, estás haciéndoles el trabajo. <strong>Entrena a tu equipo para presentar.</strong> Tú apareces, validas y das contexto — ellos exponen.</p>
+    </div>
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 03</div>
+      <h3 class="error-title">Saltar al modo CM cuando hay urgencia</h3>
+      <p class="error-body">Crisis en redes, foto mal tomada, campaña que no rinde — el impulso va a ser ejecutar. <strong>No lo hagas.</strong> Activa al responsable, dale contexto. Tú estás disponible para decidir, no para publicar.</p>
+    </div>
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 04</div>
+      <h3 class="error-title">Decir sí a todo lo que sube de los pilares</h3>
+      <p class="error-body">Cada pilar traerá peticiones: más presupuesto, personas, herramientas. <strong>Filtra contra el objetivo, no apruebes por solidaridad.</strong> "¿Eso nos acerca a la meta?" es la pregunta correcta.</p>
+    </div>
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 05</div>
+      <h3 class="error-title">Medir tu éxito por cuánto hiciste</h3>
+      <p class="error-body">Las semanas en que "no hiciste nada" pero tu equipo entregó y tú tomaste tres decisiones clave — esas son tus mejores semanas. <strong>Mide en resultados del equipo, no en tu actividad.</strong></p>
+    </div>
+
+    <div class="error-card fade-up">
+      <div class="error-num">Error 06</div>
+      <h3 class="error-title">Evitar la conversación difícil</h3>
+      <p class="error-body">Un colaborador que no entrega, un proceso que no funciona — el silencio tiene un costo que se acumula. <strong>La claridad es un acto de respeto.</strong> Decirlo temprano siempre cuesta menos.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     S6 — MÉTRICA NORTE
+════════════════════════════ -->
+<section id="metrica">
+  <div class="s-num">06</div>
+  <div class="s-tag">Cómo sabes que estás ganando</div>
+  <h2 class="s-title">Tu <em>métrica</em><br>norte</h2>
+
+  <div class="fade-up">
+    <p class="metrica-statement">
+      Estás ganando cuando <em>las marcas crecen, el equipo funciona sin ti encima</em>, y tú tienes tiempo para pensar en el siguiente mes antes de que empiece.
+    </p>
+    <p class="metrica-sub">
+      No hay una sola métrica que lo diga todo — pero sí hay señales inequívocas. Si estás corriendo para no ahogarte, hay un problema estructural. Si el equipo te espera para moverse, hay un problema de empoderamiento. Usa estos indicadores como semáforo semanal.
+    </p>
+  </div>
+
+  <div class="kpi-row fade-up">
+    <div class="kpi-box">
+      <div class="kpi-label">Marketing</div>
+      <div class="kpi-value">+15%</div>
+      <div class="kpi-desc">Crecimiento de comunidad activa trimestral por marca clave — no solo seguidores</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Performance</div>
+      <div class="kpi-value">ROAS</div>
+      <div class="kpi-desc">Retorno en ads visible y en mejora mes a mes — no solo positivo, sino creciente</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Comercial</div>
+      <div class="kpi-value">MRR</div>
+      <div class="kpi-desc">Ingresos por eventos y alianzas con meta activa, pipeline documentado y cierre mensual</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Tu equipo</div>
+      <div class="kpi-value">↑ Auto</div>
+      <div class="kpi-desc">El equipo resuelve sin escalar. Tú decides pocas veces — pero las que realmente importan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CLOSING
+════════════════════════════ -->
+<div class="closing">
+  <div class="closing-deco">Lau.</div>
+  <div>
+    <p class="closing-text">
+      Llevas cuatro años construyendo esto desde adentro.<br>
+      <strong>Ya eres la persona correcta para este rol.</strong><br>
+      Ahora toca operar a la altura que le corresponde.
+    </p>
+    <p class="closing-sig">AMG · Dirección de Marketing · 2026</p>
+  </div>
+</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  // Active sidenav
+  const sects = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.sidenav a');
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.35 });
+  sects.forEach(s => navObs.observe(s));
+
+  // Fade up
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        fadeObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(el => fadeObs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
